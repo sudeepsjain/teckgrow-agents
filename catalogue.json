@@ -102,8 +102,8 @@
         }
       ],
       "file": "finance-india-0.2.0.zip",
-      "sha256": "6ece2e6c8853307e64df6b6ac4a26eb2373674ac02721915c223543448a9f858",
-      "bytes": 34634
+      "sha256": "24b899ccd3ef585ac89dedd28373815cf42f5878c445a99e301643a53da549aa",
+      "bytes": 34436
     },
     {
       "id": "movie-notes",
@@ -140,8 +140,8 @@
         }
       ],
       "file": "movie-notes-0.2.0.zip",
-      "sha256": "345b4470ead0eb6d3eaddb5c8bca14740eab819dc721813ecd7f70ef1243668a",
-      "bytes": 6528
+      "sha256": "965c34dc8f6c9814ea637c43d95dab69ffe5b9c3d97b54d0a82a701a829947ee",
+      "bytes": 6491
     }
   ]
 }

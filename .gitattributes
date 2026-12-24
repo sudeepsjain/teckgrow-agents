@@ -1,0 +1,4 @@
+# Same bytes on every checkout, so release zips (and their SHA-256s) build identically on any OS
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
