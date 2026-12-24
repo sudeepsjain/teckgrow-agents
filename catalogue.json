@@ -1,0 +1,147 @@
+{
+  "schema": 3,
+  "name": "TeckGrow agents",
+  "packages": [
+    {
+      "id": "finance-india",
+      "name": "Personal finance (India)",
+      "version": "0.2.0",
+      "description": "Two agents, Portfolio and Cash flow and goals, plus connectors for bank statements, your mutual fund statement (CAS), a broker holdings export, Zerodha Kite through its official MCP server, and assets you type in. Routine questions are answered on your machine; hard ones are masked before they can go to a large model.",
+      "category": "Finance",
+      "author": "TeckGrow",
+      "min_core": "0.2.0",
+      "permissions": {
+        "large_model": "Masked summaries, only when you approve each request"
+      },
+      "agents": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "needs": [
+            "holdings",
+            "accounts",
+            "assets",
+            "liabilities",
+            "profile"
+          ],
+          "description": "Net worth, allocation, holdings, concentration and balances, from whichever sources you've added."
+        },
+        {
+          "id": "cashflow",
+          "name": "Cash flow and goals",
+          "needs": [
+            "transactions",
+            "accounts",
+            "holdings",
+            "assets",
+            "liabilities",
+            "profile",
+            "sip_purchases"
+          ],
+          "description": "Income, spending, SIP checks, emergency money and progress towards your goals."
+        }
+      ],
+      "connectors": [
+        {
+          "id": "bank-statements",
+          "name": "Bank statements (CSV)",
+          "kind": "folder",
+          "provides": [
+            "transactions",
+            "accounts",
+            "identifiers"
+          ],
+          "description": "CSV statements downloaded from your bank's website. This version reads the two sample bank layouts; more banks are planned, one module each."
+        },
+        {
+          "id": "cas-pdf",
+          "name": "Mutual fund statement (CAS PDF)",
+          "kind": "folder",
+          "provides": [
+            "holdings",
+            "sip_purchases",
+            "identifiers"
+          ],
+          "description": "The consolidated account statement from CAMS or KFintech, read on this machine. It's password-protected, usually with your PAN; you enter the password each time you refresh and it isn't stored."
+        },
+        {
+          "id": "broker-holdings-csv",
+          "name": "Broker holdings export (CSV)",
+          "kind": "folder",
+          "provides": [
+            "holdings",
+            "identifiers"
+          ],
+          "description": "A holdings file downloaded from your broker's console (Kite-style columns)."
+        },
+        {
+          "id": "zerodha-kite-mcp",
+          "name": "Zerodha Kite (MCP, read-only)",
+          "kind": "mcp",
+          "provides": [
+            "holdings",
+            "accounts",
+            "identifiers"
+          ],
+          "description": "Your Zerodha holdings, mutual funds and funds balance, live from Zerodha's official MCP server. You log in on Kite's own page; this tool never sees your password. It can only read: the tools for placing or changing orders are blocked before any request is sent.",
+          "hosts": [
+            "mcp.kite.trade"
+          ]
+        },
+        {
+          "id": "manual-entries",
+          "name": "Assets, loans and goals you type in",
+          "kind": "folder",
+          "provides": [
+            "assets",
+            "liabilities",
+            "profile",
+            "identifiers"
+          ],
+          "description": "manual_assets.csv for EPF, NPS, gold and loans, and profile.json for your goals and the names to mask. Use the sample files as templates."
+        }
+      ],
+      "file": "finance-india-0.2.0.zip",
+      "sha256": "6ece2e6c8853307e64df6b6ac4a26eb2373674ac02721915c223543448a9f858",
+      "bytes": 34634
+    },
+    {
+      "id": "movie-notes",
+      "name": "Movie notes",
+      "version": "0.2.0",
+      "description": "An example outside finance: a connector for your film diary and watchlist, and an agent that answers what you rated, what you watched and with whom. Recommendation questions can go to a large model with people's names masked.",
+      "category": "Example",
+      "author": "TeckGrow",
+      "min_core": "0.2.0",
+      "permissions": {
+        "large_model": "A masked summary of your taste, only when you approve each request"
+      },
+      "agents": [
+        {
+          "id": "movies",
+          "name": "Movie notes",
+          "needs": [
+            "films",
+            "watchlist"
+          ],
+          "description": "What you rated, what you watched when and with whom, and what's on your watchlist."
+        }
+      ],
+      "connectors": [
+        {
+          "id": "film-diary-csv",
+          "name": "Film diary and watchlist (CSV)",
+          "kind": "folder",
+          "provides": [
+            "films",
+            "watchlist"
+          ],
+          "description": "diary.csv (title, year, genres, rating, watched_on, watched_with, notes) and watchlist.csv (title, year, genres, added_on, suggested_by), as exported from a film app or kept by hand."
+        }
+      ],
+      "file": "movie-notes-0.2.0.zip",
+      "sha256": "345b4470ead0eb6d3eaddb5c8bca14740eab819dc721813ecd7f70ef1243668a",
+      "bytes": 6528
+    }
+  ]
+}
