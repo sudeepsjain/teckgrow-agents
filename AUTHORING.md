@@ -12,7 +12,7 @@ A package is a folder with `package.json`, `connectors/` and `agents/`:
                   "folder": {"pattern": "*.csv", "help": "Where you keep books.csv"}}],
   "agents": [{"id": "books", "name": "Reading list", "entry": "agents/books.py",
               "needs": ["books"], "description": "How much you read, and what."}],
-  "permissions": {"large_model": "Masked summary, only when you approve"},
+  "permissions": {"large_model": "Masked summaries, only if you turn sending on in Setup"},
   "sample": {"folders": {"books-csv": "sample/books"}}
 }
 ```
