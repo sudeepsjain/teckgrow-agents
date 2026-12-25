@@ -104,8 +104,9 @@ def test_masked_context_passes_the_leak_check(tg, aid):
     ctx = a.masked_context(d, v, "")
     assert tg.masking.leak_check(ctx, v, a.leak_extra) == []
     for secret in ("Priya", "Rajesh", "Sunita", "Arjun", "77889900", "50100234567812", "ABCPN1234K", "Konkan",
-                   "Lifeshield", "LifeShield", "CarePlus", "₹"):
-        assert secret not in ctx or secret == "₹" and "₹1.25 lakh" in ctx, secret
+                   "Lifeshield", "LifeShield", "CarePlus", "Acme", "Roadsafe", " lakh", "₹"):
+        # the one amount allowed is Tax's unit, the public ₹1.25 lakh allowance
+        assert secret not in ctx.replace("₹1.25 lakh", "E_UNIT"), secret
 
 
 @pytest.mark.parametrize("aid", ["bills", "insurance", "tax"])

@@ -174,6 +174,21 @@ class Agent(FinanceAgent):
         v.yi = yi
         return v
 
+    GENERIC = {"insurance", "general", "health", "life", "group", "cover", "company", "limited", "ltd", "the",
+               "india", "assurance", "care", "star", "plus"}
+
+    def _scrub(self, note: str, data: dict, v: Vault) -> str:
+        """A policy note is free text: it can name the insurer or employer in part ("Ends if you leave Acme")
+        or carry an amount ("IDV 5.2 lakh"). Known names, and each distinctive word of an insurer's name,
+        become that insurer's token; amounts become YI; then the fixed patterns."""
+        note = masking.replace_known(note, v)
+        for p in data.get("policies", []):
+            tok = v.token("ORG", p["insurer"])
+            for word in re.findall(r"[A-Za-z][A-Za-z&'-]{2,}", p["insurer"]):
+                if word.lower() not in self.GENERIC:
+                    note = re.sub(rf"(?<!\w){re.escape(word)}(?!\w)", tok, note, flags=re.IGNORECASE)
+        return masking.replace_patterns(v.convert(note))
+
     def masked_context(self, data: dict, v: Vault, question: str) -> str:
         yi = v.yi
         c = self.cover(data)
@@ -183,7 +198,7 @@ class Agent(FinanceAgent):
                  f"{yi(sum(l['value'] for l in data.get('liabilities', [])))}.", "Policies:"]
         for p in data["policies"]:
             yearly = p["premium"] * 12 / MONTHS[p["frequency"]] if p["frequency"] in MONTHS else 0
-            note = masking.replace_patterns(masking.replace_known(p["note"], v)) if p["note"] else ""
+            note = self._scrub(p["note"], data, v) if p["note"] else ""
             lines.append(f"- {TYPE_TEXT[p['type']]} with {v.token('ORG', p['insurer'])}: cover {yi(p['sum_assured'])}, "
                          f"premium {yi(yearly)} a year" + (f"; {note}" if note else ""))
         lines.append(f"Rule of thumb used here: life cover of {c['rule_life']} = {yi(c['life_cover_needed'])}.")
