@@ -29,5 +29,6 @@
       "due": "2040-06-30",
       "priority": "medium"
     }
-  ]
+  ],
+  "epf_employee_monthly": 7200
 }

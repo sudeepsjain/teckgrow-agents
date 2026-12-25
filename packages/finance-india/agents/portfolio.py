@@ -29,7 +29,7 @@ class Agent(FinanceAgent):
     routing_hints = ["Questions about spending, income, SIP instalments, emergency money or goals belong to "
                      "the cashflow agent, if it is listed."]
     escalate = (r"\b(sell|buy|switch|rebalance|exit|too (much|concentrated|risky)|which (fund|stock|option)|"
-                r"outlook|research|tax)\b")
+                r"outlook|research)\b")      # tax decisions: the tax agent's own rule and the core's
     llm_instructions = (
         "The person is in India. Amounts are shown as a percentage of their total investments: keep those units "
         "and never guess rupee figures. Explain trade-offs and say what a SEBI-registered adviser should check. "

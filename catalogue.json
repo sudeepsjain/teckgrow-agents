@@ -5,13 +5,13 @@
     {
       "id": "finance-india",
       "name": "Personal finance (India)",
-      "version": "0.2.0",
-      "description": "Two agents, Portfolio and Cash flow and goals, plus connectors for bank statements, your mutual fund statement (CAS), a broker holdings export, Zerodha Kite through its official MCP server, and assets you type in. Routine questions are answered on your machine; hard ones are masked before they can go to a large model.",
+      "version": "0.3.0",
+      "description": "Five agents: Portfolio; Cash flow and goals; Bills and subscriptions; Insurance; and Tax (India). Connectors read bank statements, your mutual fund statement (CAS), a broker holdings export, Zerodha Kite through its official MCP server, insurance policies and assets you type in. Routine questions are answered on your machine; hard ones are masked before they can go to a large model.",
       "category": "Finance",
       "author": "TeckGrow",
       "min_core": "0.2.0",
       "permissions": {
-        "large_model": "Masked summaries, only when you approve each request"
+        "large_model": "Masked summaries, only if you turn sending on in Setup"
       },
       "agents": [
         {
@@ -39,6 +39,38 @@
             "sip_purchases"
           ],
           "description": "Income, spending, SIP checks, emergency money and progress towards your goals."
+        },
+        {
+          "id": "bills",
+          "name": "Bills and subscriptions",
+          "needs": [
+            "transactions",
+            "profile"
+          ],
+          "description": "Regular payments found in your bank statements: rent, EMIs, SIPs, bills, fees and subscriptions; what's due next, what went up and what was missed."
+        },
+        {
+          "id": "insurance",
+          "name": "Insurance",
+          "needs": [
+            "policies",
+            "transactions",
+            "liabilities",
+            "profile"
+          ],
+          "description": "Your policies, renewals coming up, whether premiums were paid, and whether life and health cover look enough."
+        },
+        {
+          "id": "tax",
+          "name": "Tax (India)",
+          "needs": [
+            "transactions",
+            "holdings",
+            "sip_purchases",
+            "policies",
+            "profile"
+          ],
+          "description": "80C and 80D so far this financial year, and capital gains on your shares and funds, with the rules it used."
         }
       ],
       "connectors": [
@@ -99,49 +131,21 @@
             "identifiers"
           ],
           "description": "manual_assets.csv for EPF, NPS, gold and loans, and profile.json for your goals and the names to mask. Use the sample files as templates."
-        }
-      ],
-      "file": "finance-india-0.2.0.zip",
-      "sha256": "24b899ccd3ef585ac89dedd28373815cf42f5878c445a99e301643a53da549aa",
-      "bytes": 34436
-    },
-    {
-      "id": "movie-notes",
-      "name": "Movie notes",
-      "version": "0.2.0",
-      "description": "An example outside finance: a connector for your film diary and watchlist, and an agent that answers what you rated, what you watched and with whom. Recommendation questions can go to a large model with people's names masked.",
-      "category": "Example",
-      "author": "TeckGrow",
-      "min_core": "0.2.0",
-      "permissions": {
-        "large_model": "A masked summary of your taste, only when you approve each request"
-      },
-      "agents": [
+        },
         {
-          "id": "movies",
-          "name": "Movie notes",
-          "needs": [
-            "films",
-            "watchlist"
-          ],
-          "description": "What you rated, what you watched when and with whom, and what's on your watchlist."
-        }
-      ],
-      "connectors": [
-        {
-          "id": "film-diary-csv",
-          "name": "Film diary and watchlist (CSV)",
+          "id": "insurance-policies",
+          "name": "Insurance policies (CSV)",
           "kind": "folder",
           "provides": [
-            "films",
-            "watchlist"
+            "policies",
+            "identifiers"
           ],
-          "description": "diary.csv (title, year, genres, rating, watched_on, watched_with, notes) and watchlist.csv (title, year, genres, added_on, suggested_by), as exported from a film app or kept by hand."
+          "description": "policies.csv, one row a policy: type, insurer, policy number, cover, premium, how often, next due date and nominee. Use the sample file as a template."
         }
       ],
-      "file": "movie-notes-0.2.0.zip",
-      "sha256": "965c34dc8f6c9814ea637c43d95dab69ffe5b9c3d97b54d0a82a701a829947ee",
-      "bytes": 6491
+      "file": "finance-india-0.3.0.zip",
+      "sha256": "bc37d8ea6675f8e3a6f9bc15603a3c57d553eed58ee1a72b8908322693bcd2cc",
+      "bytes": 55502
     }
   ]
 }

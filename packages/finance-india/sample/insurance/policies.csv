@@ -1,0 +1,5 @@
+type,insurer,policy_number,insured,sum_assured,premium,frequency,next_due,nominee,note
+term_life,LifeShield Insurance,77889900,Priya Nair,15000000,24000,yearly,2027-10-09,Arjun Nair,Term plan to age 60
+health,CarePlus Health,CPH-4471-2209,Priya Nair and family,1000000,18500,yearly,2027-01-15,,Family floater: self and child
+employer_health,Acme group cover,GRP-ACME-118,Priya Nair and family,500000,0,none,,,Ends if you leave Acme
+vehicle,Roadsafe General,RSG-MH12-88213,Car,520000,14200,yearly,2027-01-03,,Comprehensive; IDV 5.2 lakh

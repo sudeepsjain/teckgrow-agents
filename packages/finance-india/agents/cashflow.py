@@ -34,8 +34,9 @@ class Agent(FinanceAgent):
     }
     routing_hints = ["Questions about goals or targets use cashflow.goal. Questions about net worth, holdings, "
                      "allocation or current bank balances belong to the portfolio agent (portfolio.balances), if it "
-                     "is listed."]
-    escalate = (r"\b(can i (afford|meet|retire|buy)|afford|tax|prepay|invest (in|more)|lend|borrow|"
+                     "is listed. Regular payments, bills, due dates and subscriptions belong to the bills agent, "
+                     "and tax questions to the tax agent, if they are listed."]
+    escalate = (r"\b(can i (afford|meet|retire|buy)|afford|save tax|prepay|invest (in|more)|lend|borrow|"
                 r"saving enough|enough for)\b")
     llm_instructions = (
         "The person is in India. Every amount is in MI, months of the person's take-home income: keep MI units "

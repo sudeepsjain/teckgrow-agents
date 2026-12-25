@@ -11,11 +11,25 @@ RUPEES_RE = re.compile(r"(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d+)?)(?:\s*(lakh|lakhs
                        r"|([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|lac|crore|crores|cr)\b", re.IGNORECASE)
 UNIT = {"lakh": 1e5, "lakhs": 1e5, "lac": 1e5, "crore": 1e7, "crores": 1e7, "cr": 1e7, "k": 1e3}
 PREFIX = {"stock": "EQ", "etf": "ETF", "fund": "MF"}
-COUNT_KEYS = {"checked", "matched", "missing", "count", "transactions", "files", "holdings_count", "films"}
+COUNT_KEYS = {"checked", "matched", "missing", "count", "transactions", "files", "holdings_count",
+              "usual_day", "times_seen", "months_seen", "days_left", "policies", "items"}
 
 
 def lakh(x: float) -> str:
     return f"₹{x / 1e5:,.1f} lakh" if abs(x) >= 1e5 else f"₹{x:,.0f}"
+
+
+def lakh2(x: float) -> str:
+    """Like lakh(), to two decimals: tax limits such as ₹1.25 lakh must not round to ₹1.2 lakh."""
+    if abs(x) < 1e5:
+        return f"₹{x:,.0f}"
+    return "₹" + f"{x / 1e5:,.2f}".rstrip("0").rstrip(".") + " lakh"
+
+
+def day_text(iso: str) -> str:
+    """'2026-11-28' -> '28 Nov 2026': ISO dates look like account numbers to the leak check."""
+    from datetime import date
+    return date.fromisoformat(iso).strftime("%d %b %Y").lstrip("0") if iso else "unknown"
 
 
 def income_band(monthly: float) -> str:
@@ -56,9 +70,11 @@ class FinanceAgent(BaseAgent):
             last = p.rsplit(".", 1)[-1]
             if "pct" in p:
                 return f"{v}%"
+            if last.endswith("_x"):
+                return f"{v}×"
             if "months" in last:
                 return f"{v} months"
-            if last in COUNT_KEYS:
+            if last in COUNT_KEYS or last.endswith("_count"):
                 return str(v)
             return lakh(v)
         return str(v)
