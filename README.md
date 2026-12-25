@@ -1,6 +1,6 @@
 # TeckGrow agents
 
-Agent packages for [TeckGrow Local Agents](https://github.com/sudeepsjain/teckgrow-local-agents),
+Agent packages for [TeckGrow Private AI](https://github.com/sudeepsjain/teckgrow-private-ai),
 the tool that runs a small language model on your own Windows PC. The tool is the engine: model,
 self-test, chat, routines, consent, masking. The agents live here, and you add only the ones you want.
 
@@ -13,10 +13,10 @@ Each package comes with made-up sample data, so you can try it before connecting
 
 ## Add an agent
 
-1. Install TeckGrow Local Agents and finish its setup (machine check, model install, self-test).
+1. Install TeckGrow Private AI and finish its setup (machine check, model install, self-test).
 2. Open this repository's **Releases** page and download the package's `.zip`, for example
    `finance-india-0.2.0.zip`. Don't unzip it.
-3. In TeckGrow Agents, go to **Agents → Add an agent**, choose the zip, and select **Upload and review**.
+3. In TeckGrow Private AI, go to **Agents → Add an agent**, choose the zip, and select **Upload and review**.
 4. Read what it shows before you install: each agent's data, each connector's internet access,
    and what may go to a large model. Then select **Install**.
 5. Open the agent and choose **Try it with sample data**, or add your own sources.
@@ -49,7 +49,7 @@ See [AUTHORING.md](AUTHORING.md). To publish:
 
 ```powershell
 python build.py        # validates each package and writes dist\<id>-<version>.zip and catalogue.json
-pytest                 # where the tool is installed (pip install -e ..\teckgrow-local-agents)
+pytest                 # where the tool is installed (pip install -e ..\teckgrow-private-ai)
 ```
 
 The zips build the same way every time, so the SHA-256 in `catalogue.json` can be checked by anyone

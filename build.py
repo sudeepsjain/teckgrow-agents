@@ -4,7 +4,7 @@
 
 The zips are built the same way every time (sorted files, fixed timestamps), so the SHA-256
 in catalogue.json can be checked by anyone who builds from the same commit. Upload the zips
-from dist/ to a GitHub release; people download one and add it in TeckGrow Local Agents.
+from dist/ to a GitHub release; people download one and add it in TeckGrow Private AI.
 """
 from __future__ import annotations
 
