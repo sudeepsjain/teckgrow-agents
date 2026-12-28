@@ -1,11 +1,11 @@
 {
   "id": "finance-india",
   "name": "Personal finance (India)",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Five agents: Portfolio; Cash flow and goals; Bills and subscriptions; Insurance; and Tax (India). Connectors read bank statements, your mutual fund statement (CAS), a broker holdings export, Zerodha Kite through its official MCP server, insurance policies and assets you type in. Routine questions are answered on your machine; hard ones are masked before they can go to a large model.",
   "category": "Finance",
   "author": "TeckGrow",
-  "min_core": "0.2.0",
+  "min_core": "0.4.0",
   "requires": [
     "pypdf>=5"
   ],
@@ -141,63 +141,198 @@
       "name": "Portfolio",
       "entry": "agents/portfolio.py",
       "needs": [
-        "holdings",
-        "accounts",
-        "assets",
-        "liabilities",
-        "profile"
+        {
+          "type": "holdings",
+          "required": true,
+          "purpose": "To value your investments"
+        },
+        {
+          "type": "accounts",
+          "required": false,
+          "purpose": "Cash in the bank, for net worth"
+        },
+        {
+          "type": "assets",
+          "required": false,
+          "purpose": "EPF, PPF, property and gold, for net worth"
+        },
+        {
+          "type": "liabilities",
+          "required": false,
+          "purpose": "Loans, taken off net worth"
+        },
+        {
+          "type": "profile",
+          "required": false,
+          "purpose": "Your goals and risk level"
+        }
       ],
-      "description": "Net worth, allocation, holdings, concentration and balances, from whichever sources you've added."
+      "description": "Net worth, allocation, holdings, concentration and balances, from whichever sources you've added.",
+      "color": "#2457c5",
+      "permissions": {
+        "network": "none",
+        "act": "never"
+      }
     },
     {
       "id": "cashflow",
       "name": "Cash flow and goals",
       "entry": "agents/cashflow.py",
       "needs": [
-        "transactions",
-        "accounts",
-        "holdings",
-        "assets",
-        "liabilities",
-        "profile",
-        "sip_purchases"
+        {
+          "type": "transactions",
+          "required": true,
+          "purpose": "Your income and spending"
+        },
+        {
+          "type": "accounts",
+          "required": false,
+          "purpose": "Cash, for emergency money"
+        },
+        {
+          "type": "sip_purchases",
+          "required": false,
+          "purpose": "To check each SIP went through"
+        },
+        {
+          "type": "holdings",
+          "required": false,
+          "purpose": "Investments set aside for goals"
+        },
+        {
+          "type": "assets",
+          "required": false,
+          "purpose": "Savings set aside for goals"
+        },
+        {
+          "type": "liabilities",
+          "required": false,
+          "purpose": "Loans and EMIs"
+        },
+        {
+          "type": "profile",
+          "required": false,
+          "purpose": "Your goals and emergency-money target"
+        }
       ],
-      "description": "Income, spending, SIP checks, emergency money and progress towards your goals."
+      "description": "Income, spending, SIP checks, emergency money and progress towards your goals.",
+      "color": "#1f7a4d",
+      "permissions": {
+        "network": "none",
+        "act": "never"
+      }
     },
     {
       "id": "bills",
       "name": "Bills and subscriptions",
       "entry": "agents/bills.py",
       "needs": [
-        "transactions",
-        "profile"
+        {
+          "type": "transactions",
+          "required": true,
+          "purpose": "To find your regular payments"
+        },
+        {
+          "type": "profile",
+          "required": false,
+          "purpose": "Your name, so transfers to yourself aren't counted"
+        }
       ],
-      "description": "Regular payments found in your bank statements: rent, EMIs, SIPs, bills, fees and subscriptions; what's due next, what went up and what was missed."
+      "description": "Regular payments found in your bank statements: rent, EMIs, SIPs, bills, fees and subscriptions; what's due next, what went up and what was missed.",
+      "color": "#7a4fc2",
+      "permissions": {
+        "network": "none",
+        "act": "never"
+      }
     },
     {
       "id": "insurance",
       "name": "Insurance",
       "entry": "agents/insurance.py",
       "needs": [
-        "policies",
-        "transactions",
-        "liabilities",
-        "profile"
+        {
+          "type": "policies",
+          "required": true,
+          "purpose": "Your policies and renewal dates"
+        },
+        {
+          "type": "transactions",
+          "required": false,
+          "purpose": "To check premiums were paid, and your income"
+        },
+        {
+          "type": "liabilities",
+          "required": false,
+          "purpose": "Loans your life cover should repay"
+        },
+        {
+          "type": "profile",
+          "required": false,
+          "purpose": "Your dependants"
+        }
       ],
-      "description": "Your policies, renewals coming up, whether premiums were paid, and whether life and health cover look enough."
+      "description": "Your policies, renewals coming up, whether premiums were paid, and whether life and health cover look enough.",
+      "color": "#b4532a",
+      "permissions": {
+        "network": "none",
+        "act": "never"
+      },
+      "settings": {
+        "life_multiple": {
+          "type": "number",
+          "label": "Life cover rule of thumb (years of take-home pay)",
+          "min": 5,
+          "max": 25,
+          "default": 10,
+          "help": "Cover should replace this many years of take-home pay, plus loans outstanding."
+        },
+        "health_floor": {
+          "type": "number",
+          "label": "Health cover you'd want of your own (₹)",
+          "min": 0,
+          "max": 10000000,
+          "default": 1000000,
+          "help": "Family floater cover, not counting what your employer provides."
+        }
+      }
     },
     {
       "id": "tax",
       "name": "Tax (India)",
       "entry": "agents/tax.py",
       "needs": [
-        "transactions",
-        "holdings",
-        "sip_purchases",
-        "policies",
-        "profile"
+        {
+          "type": "transactions",
+          "required": false,
+          "purpose": "80C and 80D payments this year"
+        },
+        {
+          "type": "holdings",
+          "required": false,
+          "purpose": "Capital gains on shares and funds"
+        },
+        {
+          "type": "sip_purchases",
+          "required": false,
+          "purpose": "When each fund unit was bought"
+        },
+        {
+          "type": "policies",
+          "required": false,
+          "purpose": "Premiums that count for 80C and 80D"
+        },
+        {
+          "type": "profile",
+          "required": false,
+          "purpose": "Your name and PAN, to mask them"
+        }
       ],
-      "description": "80C and 80D so far this financial year, and capital gains on your shares and funds, with the rules it used."
+      "description": "80C and 80D so far this financial year, and capital gains on your shares and funds, with the rules it used.",
+      "color": "#0f6f86",
+      "permissions": {
+        "network": "none",
+        "act": "never"
+      }
     }
   ],
   "permissions": {

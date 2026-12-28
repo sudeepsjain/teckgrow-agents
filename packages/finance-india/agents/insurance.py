@@ -22,8 +22,8 @@ TYPE_TEXT = {"term_life": "term life", "health": "health", "employer_health": "e
              "vehicle": "vehicle", "home": "home", "personal_accident": "personal accident",
              "endowment": "endowment", "ulip": "ULIP"}
 MONTHS = {"yearly": 12, "half_yearly": 6, "quarterly": 3, "monthly": 1}
-LIFE_MULTIPLE = 10          # rule of thumb: cover of 10 years' take-home pay, plus loans
-HEALTH_FLOOR = 1_000_000    # rule of thumb: ₹10 lakh of your own family cover in a city
+LIFE_MULTIPLE = 10          # rule of thumb: cover of 10 years' take-home pay, plus loans (a setting from 0.4)
+HEALTH_FLOOR = 1_000_000    # rule of thumb: ₹10 lakh of your own family cover in a city (a setting from 0.4)
 
 
 def _back(d: date, months: int) -> date:
@@ -105,19 +105,27 @@ class Agent(FinanceAgent):
             out.append(row)
         return out
 
+    def _rule(self, name: str, default):
+        try:
+            return self.settings.get(name, default)
+        except AttributeError:          # a core older than 0.4 has no settings
+            return default
+
     def cover(self, data: dict) -> dict:
+        life_multiple = self._rule("life_multiple", LIFE_MULTIPLE)
+        health_floor = self._rule("health_floor", HEALTH_FLOOR)
         income_year = data["income"] * 12
         loans = sum(l["value"] for l in data.get("liabilities", []))
         life = sum(p["sum_assured"] for p in data["policies"] if p["type"] in LIFE)
         own_health = sum(p["sum_assured"] for p in data["policies"] if p["type"] == "health")
         employer = sum(p["sum_assured"] for p in data["policies"] if p["type"] == "employer_health")
-        need = LIFE_MULTIPLE * income_year + loans
+        need = life_multiple * income_year + loans
         out = {"life_cover": life, "life_cover_needed": round(need, 2), "life_gap": round(max(need - life, 0), 2),
                "life_cover_years_of_income_x": round(life / income_year, 1) if income_year else None,
-               "rule_life": f"{LIFE_MULTIPLE} years of take-home pay plus loans outstanding",
+               "rule_life": f"{life_multiple:g} years of take-home pay plus loans outstanding",
                "health_cover_own": own_health, "health_cover_employer": employer,
-               "health_floor": HEALTH_FLOOR, "health_gap": round(max(HEALTH_FLOOR - own_health, 0), 2),
-               "rule_health": "at least ₹10 lakh of family cover of your own; employer cover ends when you leave",
+               "health_floor": health_floor, "health_gap": round(max(health_floor - own_health, 0), 2),
+               "rule_health": f"at least ₹{health_floor / 1e5:g} lakh of family cover of your own; employer cover ends when you leave",
                "dependants": data.get("profile", {}).get("dependants")}
         if not income_year:
             out["note"] = "No salary found in your bank statements, so the life-cover rule can't be worked out."

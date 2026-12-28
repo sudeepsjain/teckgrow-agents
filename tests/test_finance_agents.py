@@ -71,7 +71,11 @@ def test_manifest_lists_five_agents_and_the_new_connector():
     m = json.loads((PKG / "package.json").read_text(encoding="utf-8"))
     assert [a["id"] for a in m["agents"]] == ["portfolio", "cashflow", "bills", "insurance", "tax"]
     assert "insurance-policies" in {c["id"] for c in m["connectors"]}
-    assert m["version"] == "0.3.0"
+    assert m["version"] == "0.4.0" and m["min_core"] == "0.4.0"
+    for a in m["agents"]:                       # the v2 signature: every kind of data says why it's needed
+        assert all(isinstance(n, dict) and n.get("purpose") for n in a["needs"]), a["id"]
+        assert a["permissions"] == {"network": "none", "act": "never"}
+    assert set(next(a for a in m["agents"] if a["id"] == "insurance")["settings"]) == {"life_multiple", "health_floor"}
     assert not (ROOT / "packages" / "movie-notes").exists()
 
 
